@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portal-batuenam-v5';
+const CACHE_NAME = 'portal-batuenam-v6';
 const ASSETS_TO_CACHE = [
   '/portal-batuenam/',
   '/portal-batuenam/index.html',
