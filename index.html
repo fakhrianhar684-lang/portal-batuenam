@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Lingkungan I - Tanjung Mulia</title>
+  <title>Portal Lingkungan I - Gg. Batu Enam</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f766e">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-    body { background-color: #f1f5f9; color: #1e293b; padding-bottom: 30px; }
+    body { background-color: #f1f5f9; color: #1e293b; padding-bottom: 85px; }
     header { background: linear-gradient(135deg, #0f766e, #115e59); color: white; padding: 20px 16px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-    header h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    header h1 { font-size: 1.25rem; margin-bottom: 4px; }
     header p { font-size: 0.85rem; opacity: 0.9; }
     .container { max-width: 600px; margin: 0 auto; padding: 16px; }
     .btn-darurat { display: block; width: 100%; background: #dc2626; color: white; text-align: center; padding: 14px; border-radius: 12px; font-weight: bold; text-decoration: none; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(220,38,38,0.3); }
@@ -18,10 +18,16 @@
     .card-menu { background: white; padding: 16px 12px; border-radius: 12px; text-align: center; text-decoration: none; color: #0f766e; font-weight: 600; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .card-menu span { display: block; font-size: 1.6rem; margin-bottom: 6px; }
     .box-info { background: white; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .box-info h2 { font-size: 1rem; color: #0f766e; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .box-info h2 { font-size: 1rem; color: #0f766e; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
     .kas-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.9rem; }
     .kas-item:last-child { border-bottom: none; font-weight: bold; color: #0f766e; }
+    .filter-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 12px; font-size: 0.9rem; background: #f8fafc; }
+    .item-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .item-card.hari-ini { border: 2px solid #0f766e; background: #f0fdfa; }
+    .badge { display: inline-block; background: #0f766e; color: white; font-size: 0.72rem; padding: 2px 8px; border-radius: 20px; margin-bottom: 4px; }
+    .btn-wa-kecil { display: inline-block; background: #16a34a; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; margin-top: 8px; }
     .status-offline { display: none; background: #fef08a; color: #854d0e; text-align: center; padding: 8px; font-size: 0.8rem; font-weight: bold; }
+    .fab-wa { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: white; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(22,163,74,0.4); display: flex; align-items: center; gap: 8px; z-index: 999; }
   </style>
 </head>
 <body>
@@ -33,17 +39,16 @@
   </header>
 
   <div class="container">
-    <!-- GANTI TANDA # DENGAN LINK GOOGLE FORM LAPORAN ANDA -->
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWQFlqoepf_jvMvViAPk8m9lUZB1arxFRQq0ZTgzu3s3qGGg/viewform" target="_blank" class="btn-darurat">🚨 LAPOR KEAMANAN & KELUHAN WARGA</a>
+    <a id="linkLapor" href="#" target="_blank" class="btn-darurat">🚨 LAPOR KEAMANAN & KELUHAN WARGA</a>
 
     <div class="grid-menu">
-      <!-- GANTI TANDA # DENGAN LINK FORM / HALAMAN TERKAIT -->
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScARKusKsttMAp1gihjEl-Lg9TUd4clMN8I8ue2DU-yOBOgqw/viewform" target="_blank" class="card-menu"><span>📄</span>Buat Surat Pengantar</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMttcoT23xWPww84nA8g5u1esequqF4tNhSX2gCcAMbL5Onw/viewform" target="_blank" class="card-menu"><span>👨‍👩‍👧‍👦</span>Pendataan Warga</a>
-      <a href="#kas" class="card-menu"><span>💰</span>Laporan Kas</a>
-      <a href="#ronda" class="card-menu"><span>🛡️</span>Jadwal Ronda & CCTV</a>
+      <a id="linkSurat" href="#" target="_blank" class="card-menu"><span>📄</span>Buat Surat Pengantar</a>
+      <a id="linkWarga" href="#" target="_blank" class="card-menu"><span>👨‍👩‍👧‍👦</span>Pendataan Warga</a>
+      <a href="#ronda" class="card-menu"><span>🛡️</span>Jadwal Ronda</a>
+      <a href="#umkm" class="card-menu"><span>🛒</span>UMKM Warga</a>
     </div>
 
+    <!-- RINGKASAN KAS -->
     <div class="box-info" id="kas">
       <h2>💰 Ringkasan Saldo Kas (Terbaru)</h2>
       <div class="kas-item"><span>Kas Lingkungan</span><span id="saldoLingkungan">Memuat...</span></div>
@@ -52,45 +57,99 @@
       <div class="kas-item"><span>Total Gabungan</span><span id="saldoTotal">Memuat...</span></div>
     </div>
 
+    <!-- JADWAL RONDA INTERAKTIF -->
     <div class="box-info" id="ronda">
-      <h2>🛡️ Info Keamanan & Bank Sampah</h2>
-      <p style="font-size: 0.88rem; line-height: 1.5; color: #475569;">
-        • <b>Ronda Malam:</b> Mulai pukul 23.00 - 04.00 WIB.<br>
-        • <b>Bank Sampah:</b> Penimbangan setiap Minggu pukul 08.00 WIB.<br>
-        • <b>Kontak Darurat Kepling:</b> 081260125409
-      </p>
+      <h2>🛡️ Jadwal Ronda Malam</h2>
+      <select id="filterHari" class="filter-select" onchange="renderRonda()">
+        <option value="SEMUA">Tampilkan Semua Hari</option>
+        <option value="Senin">Senin</option>
+        <option value="Selasa">Selasa</option>
+        <option value="Rabu">Rabu</option>
+        <option value="Kamis">Kamis</option>
+        <option value="Jumat">Jumat</option>
+        <option value="Sabtu">Sabtu</option>
+        <option value="Minggu">Minggu</option>
+      </select>
+      <div id="listRonda"><p style="font-size:0.85rem;color:#64748b;">Memuat jadwal ronda...</p></div>
+    </div>
+
+    <!-- KATALOG UMKM WARGA -->
+    <div class="box-info" id="umkm">
+      <h2>🛒 Direktori Usaha / UMKM Warga</h2>
+      <input type="text" id="cariUMKM" class="filter-select" placeholder="Cari makanan, jasa, atau nama usaha..." onkeyup="renderUMKM()">
+      <div id="listUMKM"><p style="font-size:0.85rem;color:#64748b;">Memuat katalog usaha...</p></div>
     </div>
   </div>
 
+  <!-- TOMBOL LANGSUNG CHAT WA KEPLING -->
+  <a id="btnChatKepling" href="#" target="_blank" class="fab-wa">💬 Chat Kepling</a>
+
   <script>
-    // Mendaftarkan Service Worker untuk mode PWA Offline (Tahap 3)
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(err => console.log(err));
-    }
-    // Deteksi status koneksi internet
-    window.addEventListener('offline', () => document.getElementById('bannerOffline').style.display = 'block');
-    window.addEventListener('online', () => document.getElementById('bannerOffline').style.display = 'none');
-        const URL_API_KAS = "https://script.google.com/macros/s/AKfycbweeaROT1p35vw9bag6E5_zl_JZJ7yCdE6_lobLhbnUhvQcigs4MSneTUUqAdT2xug6/exec";
+    // ========================================================
+    // PENGATURAN LINK & API (ISI DENGAN DATA MILIK ANDA)
+    // ========================================================
+    const URL_API_DATA = "https://fakhrianhar684-lang.github.io/portal-batuenam/";
+    const LINK_FORM_LAPOR = "https://docs.google.com/forms/d/e/1FAIpQLSdWQFlqoepf_jvMvViAPk8m9lUZB1arxFRQq0ZTgzu3s3qGGg/viewform";
+    const LINK_FORM_SURAT = "https://docs.google.com/forms/d/e/1FAIpQLScARKusKsttMAp1gihjEl-Lg9TUd4clMN8I8ue2DU-yOBOgqw/viewform";
+    const LINK_FORM_WARGA = "https://docs.google.com/forms/d/e/1FAIpQLSdMttcoT23xWPww84nA8g5u1esequqF4tNhSX2gCcAMbL5Onw/viewform";
+    const NO_WA_KEPLING = "6281260125409"; // Ganti dengan nomor WA Kepala Lingkungan (awalan 62)
+
+    document.getElementById("linkLapor").href = LINK_FORM_LAPOR;
+    document.getElementById("linkSurat").href = LINK_FORM_SURAT;
+    document.getElementById("linkWarga").href = LINK_FORM_WARGA;
+    document.getElementById("btnChatKepling").href = "https://wa.me" + NO_WA_KEPLING + "?text=" + encodeURIComponent("Assalamu'alaikum Pak Kepling, saya warga Lingkungan I ingin bertanya...");
+
+    let globalData = { kas: {}, ronda: [], umkm: [] };
     const formatRp = (angka) => "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    const formatWA = (no) => {
+      let bersih = String(no).replace(/\D/g, "");
+      return bersih.startsWith("0") ? "62" + bersih.slice(1) : bersih;
+    };
 
-    function tampilkanSaldo(data) {
-      document.getElementById("saldoLingkungan").innerText = formatRp(data.lingkungan);
-      document.getElementById("saldoBKM").innerText = formatRp(data.bkm);
-      document.getElementById("saldoSTM").innerText = formatRp(data.stm);
-      document.getElementById("saldoTotal").innerText = formatRp(data.total);
+    function renderSemua() {
+      const k = globalData.kas;
+      if (k && k.lingkungan !== undefined) {
+        document.getElementById("saldoLingkungan").innerText = formatRp(k.lingkungan);
+        document.getElementById("saldoBKM").innerText = formatRp(k.bkm);
+        document.getElementById("saldoSTM").innerText = formatRp(k.stm);
+        document.getElementById("saldoTotal").innerText = formatRp(k.total);
+      }
+      renderRonda();
+      renderUMKM();
     }
 
-    const cacheKas = localStorage.getItem("dataKasTerakhir");
-    if (cacheKas) tampilkanSaldo(JSON.parse(cacheKas));
+    function renderRonda() {
+      const hariIni = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][new Date().getDay()];
+      const pilihan = document.getElementById("filterHari").value;
+      const wadah = document.getElementById("listRonda");
+      const hasil = globalData.ronda.filter(r => pilihan === "SEMUA" || r.hari.toLowerCase() === pilihan.toLowerCase());
 
-    fetch(URL_API_KAS)
-      .then(res => res.json())
-      .then(data => {
-        tampilkanSaldo(data);
-        localStorage.setItem("dataKasTerakhir", JSON.stringify(data));
-      })
-      .catch(() => console.log("Offline: memakai saldo tersimpan"));
+      if (!hasil.length) { wadah.innerHTML = "<p style='font-size:0.85rem;'>Belum ada data jadwal.</p>"; return; }
+      wadah.innerHTML = hasil.map(r => {
+        const isToday = r.hari.toLowerCase() === hariIni.toLowerCase();
+        const waLink = "https://wa.me" + formatWA(r.wa) + "?text=" + encodeURIComponent("Halo Komandan Regu " + r.regu + ", saya warga ingin konfirmasi keamanan...");
+        return `
+          <div class="item-card ${isToday ? 'hari-ini' : ''}">
+            <span class="badge">${r.hari} ${isToday ? '• JAGA MALAM INI' : ''} (${r.regu})</span>
+            <div style="font-weight:bold;font-size:0.95rem;">Danru: ${r.komandan}</div>
+            <div style="font-size:0.85rem;color:#475569;margin-top:2px;">Anggota: ${r.anggota}</div>
+            <div style="font-size:0.8rem;color:#0f766e;margin-top:2px;">📍 ${r.pos}</div>
+            <a href="${waLink}" target="_blank" class="btn-wa-kecil">💬 Chat WA Danru</a>
+          </div>`;
+      }).join("");
+    }
 
-  </script>
-</body>
-</html>
+    function renderUMKM() {
+      const kata = document.getElementById("cariUMKM").value.toLowerCase();
+      const wadah = document.getElementById("listUMKM");
+      const hasil = globalData.umkm.filter(u =>
+        u.nama.toLowerCase().includes(kata) || u.kategori.toLowerCase().includes(kata) || u.ket.toLowerCase().includes(kata)
+      );
+
+      if (!hasil.length) { wadah.innerHTML = "<p style='font-size:0.85rem;'>Usaha tidak ditemukan.</p>"; return; }
+      wadah.innerHTML = hasil.map(u => {
+        const waLink = "https://wa.me" + formatWA(u.wa) + "?text=" + encodeURIComponent("Halo " + u.nama + ", saya tetangga di Lingkungan I ingin memesan produk/jasanya...");
+        return `
+          <div class="item-card">
+            <span class="badge">${u.kategori}</span>
+            <div style="font-weight:bold;font-size:0.95rem;">${u.nama}</div>
