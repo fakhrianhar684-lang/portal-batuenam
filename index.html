@@ -34,12 +34,12 @@
 
   <div class="container">
     <!-- GANTI TANDA # DENGAN LINK GOOGLE FORM LAPORAN ANDA -->
-    <a href="#" target="_blank" class="btn-darurat">🚨 LAPOR KEAMANAN & KELUHAN WARGA</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWQFlqoepf_jvMvViAPk8m9lUZB1arxFRQq0ZTgzu3s3qGGg/viewform" target="_blank" class="btn-darurat">🚨 LAPOR KEAMANAN & KELUHAN WARGA</a>
 
     <div class="grid-menu">
       <!-- GANTI TANDA # DENGAN LINK FORM / HALAMAN TERKAIT -->
-      <a href="#" target="_blank" class="card-menu"><span>📄</span>Buat Surat Pengantar</a>
-      <a href="#" target="_blank" class="card-menu"><span>👨‍👩‍👧‍👦</span>Pendataan Warga</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScARKusKsttMAp1gihjEl-Lg9TUd4clMN8I8ue2DU-yOBOgqw/viewform" target="_blank" class="card-menu"><span>📄</span>Buat Surat Pengantar</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdMttcoT23xWPww84nA8g5u1esequqF4tNhSX2gCcAMbL5Onw/viewform" target="_blank" class="card-menu"><span>👨‍👩‍👧‍👦</span>Pendataan Warga</a>
       <a href="#kas" class="card-menu"><span>💰</span>Laporan Kas</a>
       <a href="#ronda" class="card-menu"><span>🛡️</span>Jadwal Ronda & CCTV</a>
     </div>
@@ -70,6 +70,27 @@
     // Deteksi status koneksi internet
     window.addEventListener('offline', () => document.getElementById('bannerOffline').style.display = 'block');
     window.addEventListener('online', () => document.getElementById('bannerOffline').style.display = 'none');
+        const URL_API_KAS = "https://script.google.com/macros/s/AKfycbweeaROT1p35vw9bag6E5_zl_JZJ7yCdE6_lobLhbnUhvQcigs4MSneTUUqAdT2xug6/exec";
+    const formatRp = (angka) => "Rp " + Number(angka || 0).toLocaleString("id-ID");
+
+    function tampilkanSaldo(data) {
+      document.getElementById("saldoLingkungan").innerText = formatRp(data.lingkungan);
+      document.getElementById("saldoBKM").innerText = formatRp(data.bkm);
+      document.getElementById("saldoSTM").innerText = formatRp(data.stm);
+      document.getElementById("saldoTotal").innerText = formatRp(data.total);
+    }
+
+    const cacheKas = localStorage.getItem("dataKasTerakhir");
+    if (cacheKas) tampilkanSaldo(JSON.parse(cacheKas));
+
+    fetch(URL_API_KAS)
+      .then(res => res.json())
+      .then(data => {
+        tampilkanSaldo(data);
+        localStorage.setItem("dataKasTerakhir", JSON.stringify(data));
+      })
+      .catch(() => console.log("Offline: memakai saldo tersimpan"));
+
   </script>
 </body>
 </html>
