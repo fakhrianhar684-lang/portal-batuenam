@@ -48,7 +48,6 @@
       <a href="#umkm" class="card-menu"><span>🛒</span>UMKM Warga</a>
     </div>
 
-    <!-- RINGKASAN KAS -->
     <div class="box-info" id="kas">
       <h2>💰 Ringkasan Saldo Kas (Terbaru)</h2>
       <div class="kas-item"><span>Kas Lingkungan</span><span id="saldoLingkungan">Memuat...</span></div>
@@ -57,7 +56,6 @@
       <div class="kas-item"><span>Total Gabungan</span><span id="saldoTotal">Memuat...</span></div>
     </div>
 
-    <!-- JADWAL RONDA INTERAKTIF -->
     <div class="box-info" id="ronda">
       <h2>🛡️ Jadwal Ronda Malam</h2>
       <select id="filterHari" class="filter-select" onchange="renderRonda()">
@@ -73,7 +71,6 @@
       <div id="listRonda"><p style="font-size:0.85rem;color:#64748b;">Memuat jadwal ronda...</p></div>
     </div>
 
-    <!-- KATALOG UMKM WARGA -->
     <div class="box-info" id="umkm">
       <h2>🛒 Direktori Usaha / UMKM Warga</h2>
       <input type="text" id="cariUMKM" class="filter-select" placeholder="Cari makanan, jasa, atau nama usaha..." onkeyup="renderUMKM()">
@@ -81,23 +78,22 @@
     </div>
   </div>
 
-  <!-- TOMBOL LANGSUNG CHAT WA KEPLING -->
   <a id="btnChatKepling" href="#" target="_blank" class="fab-wa">💬 Chat Kepling</a>
 
   <script>
     // ========================================================
-    // PENGATURAN LINK & API (ISI DENGAN DATA MILIK ANDA)
+    // GANTI URL_API_DATA DI BAWAH INI DENGAN URL /exec APPS SCRIPT
     // ========================================================
-    const URL_API_DATA = "https://fakhrianhar684-lang.github.io/portal-batuenam/";
+    const URL_API_DATA = "https://script.google.com/macros/s/AKfycbweeaROT1p35vw9bag6E5_zl_JZJ7yCdE6_lobLhbnUhvQcigs4MSneTUUqAdT2xug6/exec";
     const LINK_FORM_LAPOR = "https://docs.google.com/forms/d/e/1FAIpQLSdWQFlqoepf_jvMvViAPk8m9lUZB1arxFRQq0ZTgzu3s3qGGg/viewform";
     const LINK_FORM_SURAT = "https://docs.google.com/forms/d/e/1FAIpQLScARKusKsttMAp1gihjEl-Lg9TUd4clMN8I8ue2DU-yOBOgqw/viewform";
     const LINK_FORM_WARGA = "https://docs.google.com/forms/d/e/1FAIpQLSdMttcoT23xWPww84nA8g5u1esequqF4tNhSX2gCcAMbL5Onw/viewform";
-    const NO_WA_KEPLING = "6281260125409"; // Ganti dengan nomor WA Kepala Lingkungan (awalan 62)
+    const NO_WA_KEPLING = "6281260125409";
 
     document.getElementById("linkLapor").href = LINK_FORM_LAPOR;
     document.getElementById("linkSurat").href = LINK_FORM_SURAT;
     document.getElementById("linkWarga").href = LINK_FORM_WARGA;
-    document.getElementById("btnChatKepling").href = "https://wa.me" + NO_WA_KEPLING + "?text=" + encodeURIComponent("Assalamu'alaikum Pak Kepling, saya warga Lingkungan I ingin bertanya...");
+    document.getElementById("btnChatKepling").href = "https://wa.me/" + NO_WA_KEPLING + "?text=" + encodeURIComponent("Assalamu'alaikum Pak Kepling, saya warga Lingkungan I ingin bertanya...");
 
     let globalData = { kas: {}, ronda: [], umkm: [] };
     const formatRp = (angka) => "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -127,7 +123,7 @@
       if (!hasil.length) { wadah.innerHTML = "<p style='font-size:0.85rem;'>Belum ada data jadwal.</p>"; return; }
       wadah.innerHTML = hasil.map(r => {
         const isToday = r.hari.toLowerCase() === hariIni.toLowerCase();
-        const waLink = "https://wa.me" + formatWA(r.wa) + "?text=" + encodeURIComponent("Halo Komandan Regu " + r.regu + ", saya warga ingin konfirmasi keamanan...");
+        const waLink = "https://wa.me/" + formatWA(r.wa) + "?text=" + encodeURIComponent("Halo Komandan Regu " + r.regu + ", saya warga ingin konfirmasi keamanan...");
         return `
           <div class="item-card ${isToday ? 'hari-ini' : ''}">
             <span class="badge">${r.hari} ${isToday ? '• JAGA MALAM INI' : ''} (${r.regu})</span>
@@ -148,8 +144,36 @@
 
       if (!hasil.length) { wadah.innerHTML = "<p style='font-size:0.85rem;'>Usaha tidak ditemukan.</p>"; return; }
       wadah.innerHTML = hasil.map(u => {
-        const waLink = "https://wa.me" + formatWA(u.wa) + "?text=" + encodeURIComponent("Halo " + u.nama + ", saya tetangga di Lingkungan I ingin memesan produk/jasanya...");
+        const waLink = "https://wa.me/" + formatWA(u.wa) + "?text=" + encodeURIComponent("Halo " + u.nama + ", saya tetangga di Lingkungan I ingin memesan produk/jasanya...");
         return `
           <div class="item-card">
             <span class="badge">${u.kategori}</span>
             <div style="font-weight:bold;font-size:0.95rem;">${u.nama}</div>
+            <div style="font-size:0.85rem;color:#475569;margin-top:2px;">${u.ket}</div>
+            <div style="font-size:0.8rem;color:#64748b;margin-top:2px;">🏠 ${u.pemilik} (${u.alamat})</div>
+            <a href="${waLink}" target="_blank" class="btn-wa-kecil">🛒 Pesan via WhatsApp</a>
+          </div>`;
+      }).join("");
+    }
+
+    const cache = localStorage.getItem("dataPortalLengkap");
+    if (cache) { globalData = JSON.parse(cache); renderSemua(); }
+
+    fetch(URL_API_DATA)
+      .then(res => res.json())
+      .then(data => {
+        globalData = data;
+        renderSemua();
+        localStorage.setItem("dataPortalLengkap", JSON.stringify(data));
+      })
+      .catch(() => console.log("Mode offline aktif"));
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(err => console.log(err));
+    }
+    window.addEventListener('offline', () => document.getElementById('bannerOffline').style.display = 'block');
+    window.addEventListener('online', () => document.getElementById('bannerOffline').style.display = 'none');
+  </script>
+</body>
+</html>
+    }
