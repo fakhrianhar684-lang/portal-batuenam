@@ -1,8 +1,9 @@
-const CACHE_NAME = 'portal-lingkungan-v3';
+const CACHE_NAME = 'portal-batuenam-v5';
 const ASSETS_TO_CACHE = [
-  '/portal-lingkungan1/',
-  '/portal-lingkungan1/index.html',
-  '/portal-lingkungan1/manifest.json'
+  '/portal-batuenam/',
+  '/portal-batuenam/index.html',
+  '/portal-batuenam/manifest.json',
+  '/portal-batuenam/icon.png.png'
 ];
 
 self.addEventListener('install', event => {
@@ -13,13 +14,16 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+    )
+  );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
   event.respondWith(
-    caches.match(event.request).then(cachedResponse => {
-      return cachedResponse || fetch(event.request);
-    })
+    caches.match(event.request).then(cached => cached || fetch(event.request))
   );
 });
