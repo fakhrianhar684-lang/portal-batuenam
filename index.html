@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Lingkungan I - Tanjung Mulia</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f766e">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #f1f5f9; color: #1e293b; padding-bottom: 30px; }
+    header { background: linear-gradient(135deg, #0f766e, #115e59); color: white; padding: 20px 16px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    header h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    header p { font-size: 0.85rem; opacity: 0.9; }
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .btn-darurat { display: block; width: 100%; background: #dc2626; color: white; text-align: center; padding: 14px; border-radius: 12px; font-weight: bold; text-decoration: none; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(220,38,38,0.3); }
+    .grid-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .card-menu { background: white; padding: 16px 12px; border-radius: 12px; text-align: center; text-decoration: none; color: #0f766e; font-weight: 600; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+    .card-menu span { display: block; font-size: 1.6rem; margin-bottom: 6px; }
+    .box-info { background: white; padding: 16px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .box-info h2 { font-size: 1rem; color: #0f766e; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .kas-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.9rem; }
+    .kas-item:last-child { border-bottom: none; font-weight: bold; color: #0f766e; }
+    .status-offline { display: none; background: #fef08a; color: #854d0e; text-align: center; padding: 8px; font-size: 0.8rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="bannerOffline" class="status-offline">⚠️ Mode Offline: Menampilkan data tersimpan di HP</div>
+
+  <header>
+    <h1>LINGKUNGAN I (GANG BATU ENAM)</h1>
+    <p>Kel. Tanjung Mulia, Kec. Medan Deli, Kota Medan</p>
+  </header>
+
+  <div class="container">
+    <!-- GANTI TANDA # DENGAN LINK GOOGLE FORM LAPORAN ANDA -->
+    <a href="#" target="_blank" class="btn-darurat">🚨 LAPOR KEAMANAN & KELUHAN WARGA</a>
+
+    <div class="grid-menu">
+      <!-- GANTI TANDA # DENGAN LINK FORM / HALAMAN TERKAIT -->
+      <a href="#" target="_blank" class="card-menu"><span>📄</span>Buat Surat Pengantar</a>
+      <a href="#" target="_blank" class="card-menu"><span>👨‍👩‍👧‍👦</span>Pendataan Warga</a>
+      <a href="#kas" class="card-menu"><span>💰</span>Laporan Kas</a>
+      <a href="#ronda" class="card-menu"><span>🛡️</span>Jadwal Ronda & CCTV</a>
+    </div>
+
+    <div class="box-info" id="kas">
+      <h2>💰 Ringkasan Saldo Kas (Terbaru)</h2>
+      <div class="kas-item"><span>Kas Lingkungan</span><span id="saldoLingkungan">Memuat...</span></div>
+      <div class="kas-item"><span>Kas BKM (Musholla)</span><span id="saldoBKM">Memuat...</span></div>
+      <div class="kas-item"><span>Kas STM</span><span id="saldoSTM">Memuat...</span></div>
+      <div class="kas-item"><span>Total Gabungan</span><span id="saldoTotal">Memuat...</span></div>
+    </div>
+
+    <div class="box-info" id="ronda">
+      <h2>🛡️ Info Keamanan & Bank Sampah</h2>
+      <p style="font-size: 0.88rem; line-height: 1.5; color: #475569;">
+        • <b>Ronda Malam:</b> Mulai pukul 23.00 - 04.00 WIB.<br>
+        • <b>Bank Sampah:</b> Penimbangan setiap Minggu pukul 08.00 WIB.<br>
+        • <b>Kontak Darurat Kepling:</b> 0812-0000-0001
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Mendaftarkan Service Worker untuk mode PWA Offline (Tahap 3)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(err => console.log(err));
+    }
+    // Deteksi status koneksi internet
+    window.addEventListener('offline', () => document.getElementById('bannerOffline').style.display = 'block');
+    window.addEventListener('online', () => document.getElementById('bannerOffline').style.display = 'none');
+  </script>
+</body>
+</html>
