@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portal-lingkungan-v1';
+const CACHE_NAME = 'portal-lingkungan-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
