@@ -1,7 +1,7 @@
 {
   "id": "/portal-batuenam/",
-  "name": "Portal Lingkungan I - Tanjung Mulia",
-  "short_name": "Lingkungan I",
+  "name": "Portal Lingkungan I - Gg. Batu Enam",
+  "short_name": "Lingkungan 1",
   "start_url": "/portal-batuenam/index.html",
   "scope": "/portal-batuenam/",
   "display": "standalone",
@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "/portal-batuenam/icon.png.png",
-      "sizes": "512x512",
+      "sizes": "512x512 192x192",
       "type": "image/png",
       "purpose": "any"
     }
